@@ -29,7 +29,9 @@ public class JogoService {
         if (!jogo.getMonstro().estaVivo()) {
             jogo.encerrar("vitória");
             jogo.adicionarHistorico("Você venceu! O Goblin foi derrotado.");
-            // DESAFIO: conceder XP e moedas ao vencer.
+            jogo.getPersonagem().adicionarExperiencia(
+                    jogo.getMonstro().getExperienciaRecompensa()
+            );
             return;
         }
         turnoDoMonstro(jogo, false);
@@ -75,8 +77,7 @@ public class JogoService {
         dano = Math.max(0, dano - p.getDefesa());
         p.receberDano(dano);
         jogo.adicionarHistorico("Goblin causou " + dano + " de dano em " + p.getNome() + ".");
-        double aleatorio = Math.random();
-        if (!p.estaVivo() || aleatorio > 0.5) {
+        if (!p.estaVivo()) {
             jogo.encerrar("derrota");
             jogo.adicionarHistorico("Você foi derrotado. Fim de jogo!");
         }
