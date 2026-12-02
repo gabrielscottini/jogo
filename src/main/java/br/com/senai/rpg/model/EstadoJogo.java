@@ -32,5 +32,6 @@ public class EstadoJogo implements Serializable {
         historico.add(0, mensagem);
         if (historico.size() > 8) historico.remove(historico.size() - 1);
     }
+
     public void encerrar(String resultado) { batalhaEncerrada = true; this.resultado = resultado; }
 }
